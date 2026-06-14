@@ -1,0 +1,148 @@
+/* ═══════════════════════════════════════════════════════
+   FAQ Section Accordions — EduNexon
+   ═══════════════════════════════════════════════════════ */
+
+.faq {
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.faq__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.faq__header .section-subtitle {
+  margin: 0 auto;
+}
+
+.faq__list {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Accordion Item ── */
+.faq__item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+.faq__item:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.faq__item.active {
+  border-color: var(--red-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Question button */
+.faq__question {
+  width: 100%;
+  padding: 24px 28px;
+  background: none;
+  border: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  outline: none;
+}
+
+.faq__question-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: color var(--transition-fast);
+}
+
+.faq__item:hover .faq__question-text {
+  color: #fff;
+}
+
+.faq__item.active .faq__question-text {
+  color: var(--red);
+}
+
+/* Add symbol icon */
+.faq__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              color var(--transition-fast);
+}
+
+.faq__icon svg {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq__item.active .faq__icon {
+  transform: rotate(135deg);
+  color: var(--red);
+}
+
+/* Answer wrapper (dynamic height) */
+.faq__answer-wrapper {
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq__answer {
+  padding: 0 28px 24px 28px;
+}
+
+.faq__answer p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .faq__question {
+    padding: 20px 24px;
+  }
+
+  .faq__question-text {
+    font-size: 1.05rem;
+  }
+
+  .faq__answer {
+    padding: 0 24px 20px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq__question {
+    padding: 16px 18px;
+  }
+
+  .faq__question-text {
+    font-size: 0.98rem;
+  }
+
+  .faq__answer {
+    padding: 0 18px 16px 18px;
+  }
+  
+  .faq__header {
+    margin-bottom: 36px;
+  }
+}

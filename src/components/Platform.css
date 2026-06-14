@@ -1,0 +1,212 @@
+/* ═══════════════════════════════════════════════════════
+   Platform Section — 2-Column Layout
+   Left: Floating laptop image with red glow
+   Right: Title + subtitle + 2×2 feature cards grid
+   ═══════════════════════════════════════════════════════ */
+
+.platform {
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* ── LEFT COLUMN — Image ── */
+.platform-image-col {
+  position: relative;
+}
+
+.platform-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.platform-image-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--radius-lg) + 2px);
+  background: linear-gradient(
+    135deg,
+    var(--red-border),
+    transparent 40%,
+    transparent 60%,
+    var(--red-border)
+  );
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.platform-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  animation: platform-float 6s ease-in-out infinite;
+  box-shadow:
+    0 8px 40px rgba(196, 30, 30, 0.15),
+    0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes platform-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Subtle red glow behind image */
+.platform-image-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  height: 80%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 30, 30, 0.18) 0%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+  animation: glow-pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ── RIGHT COLUMN — Content ── */
+.platform-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.platform-title span {
+  color: var(--red);
+}
+
+.platform-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 520px;
+}
+
+/* ── FEATURE CARDS GRID ── */
+.platform-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.platform-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all var(--transition-normal);
+  cursor: default;
+}
+
+.platform-card:hover {
+  border-color: var(--red);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(196, 30, 30, 0.08);
+}
+
+.platform-card-icon {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  display: block;
+  line-height: 1;
+}
+
+.platform-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.platform-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .platform-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .platform-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .platform-image-col {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .platform-content {
+    text-align: center;
+    align-items: center;
+  }
+
+  .platform-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .platform-features {
+    width: 100%;
+  }
+
+  .platform-card {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .platform-features {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .platform-card {
+    padding: 16px;
+  }
+}

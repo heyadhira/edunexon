@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════
+   CTA Section Banner — EduNexon
+   ═══════════════════════════════════════════════════════ */
+
+.cta {
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.cta__inner {
+  position: relative;
+  background: linear-gradient(135deg, #111111 0%, #161616 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 80px 60px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Red radial gradient light in the CTA banner */
+.cta__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(196, 30, 30, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cta__content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.cta__title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.cta__subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.cta__buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta__buttons .btn-primary,
+.cta__buttons .btn-ghost {
+  border-radius: var(--radius-full);
+  padding: 15px 36px;
+}
+
+.cta__buttons .btn-primary {
+  box-shadow: 0 4px 20px rgba(196, 30, 30, 0.3);
+}
+
+.cta__buttons .btn-primary:hover {
+  box-shadow: 0 8px 32px rgba(196, 30, 30, 0.45);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cta__inner {
+    padding: 60px 32px;
+    border-radius: var(--radius-lg);
+  }
+
+  .cta__subtitle {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta__inner {
+    padding: 48px 20px;
+  }
+
+  .cta__buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .cta__buttons .btn-primary,
+  .cta__buttons .btn-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+}

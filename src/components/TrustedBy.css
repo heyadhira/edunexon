@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════════════
+   TrustedBy Logo Marquee — EduNexon
+   ═══════════════════════════════════════════════════════ */
+
+.trusted-by {
+  padding: 40px 0;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.trusted-by__label {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.trusted-by__marquee-container {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  position: relative;
+}
+
+/* Gradient fades on the sides of the marquee */
+.trusted-by__marquee-container::before,
+.trusted-by__marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trusted-by__marquee-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-primary), transparent);
+}
+
+.trusted-by__marquee-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-primary), transparent);
+}
+
+.trusted-by__marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marqueeScroll 25s linear infinite;
+  width: max-content;
+}
+
+.trusted-by__partner-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0 40px;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  cursor: default;
+}
+
+.trusted-by__partner-item:hover {
+  color: var(--text-primary);
+  transform: scale(1.03);
+}
+
+.trusted-by__dot {
+  color: var(--red);
+  font-size: 0.9rem;
+  transition: transform 0.5s ease;
+}
+
+.trusted-by__partner-item:hover .trusted-by__dot {
+  transform: rotate(180deg) scale(1.2);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

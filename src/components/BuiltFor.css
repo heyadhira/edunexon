@@ -1,0 +1,151 @@
+/* ═══════════════════════════════════════════════════════
+   Built For Section — EduNexon
+   ═══════════════════════════════════════════════════════ */
+
+.built-for {
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.built-for__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.built-for__header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* ── Card Grid ── */
+.built-for__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* ── Sector Card ── */
+.built-for__card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  overflow: hidden;
+  transition: transform var(--transition-normal),
+              border-color var(--transition-normal),
+              box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.built-for__card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Badge overlay */
+.built-for__badge {
+  align-self: flex-start;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  transition: all var(--transition-fast);
+}
+
+.built-for__icon {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.built-for__card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.built-for__card-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  flex-grow: 1;
+  transition: color var(--transition-normal);
+}
+
+/* Hover Effects */
+.built-for__card:hover {
+  transform: translateY(-6px);
+  border-color: var(--red-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4),
+              0 0 15px rgba(196, 30, 30, 0.1);
+}
+
+.built-for__card:hover .built-for__icon {
+  transform: scale(1.15) rotate(-3deg);
+}
+
+.built-for__card:hover .built-for__badge {
+  background: var(--red-subtle);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+
+.built-for__card:hover .built-for__card-desc {
+  color: var(--text-secondary);
+}
+
+/* Subtle glowing background overlay on hover */
+.built-for__hover-bg {
+  position: absolute;
+  bottom: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(196, 30, 30, 0.15) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.built-for__card:hover .built-for__hover-bg {
+  opacity: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .built-for__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .built-for__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .built-for__card {
+    padding: 28px 24px;
+  }
+
+  .built-for__header {
+    margin-bottom: 40px;
+  }
+}
